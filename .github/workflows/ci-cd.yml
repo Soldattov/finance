@@ -1,0 +1,46 @@
+name: Finance CI/CD
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Tests
+    runs-on: [self-hosted, linux, x64, finance-prod]
+    timeout-minutes: 10
+
+    steps:
+      - name: Download project
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Run unit tests
+        run: /home/Roman/miniconda3/bin/python3 -m unittest discover -s tests -v
+
+  deploy:
+    name: Deploy
+    needs: test
+    runs-on: [self-hosted, linux, x64, finance-prod]
+    timeout-minutes: 10
+
+    steps:
+      - name: Download project
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Update production files
+        run: |
+          rsync -av --delete \
+            --exclude='.git/' \
+            --exclude='.github/' \
+            --exclude='data/' \
+            --exclude='__pycache__/' \
+            ./ /home/Roman/finance-production/
+          echo "$GITHUB_SHA" > /home/Roman/finance-production/DEPLOYED_COMMIT.txt

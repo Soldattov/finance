@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.idea/
+.vscode/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite*
+.coverage
+htmlcov/
+.pytest_cache/
+.ruff_cache/
+test-results/
