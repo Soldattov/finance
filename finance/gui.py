@@ -19,7 +19,7 @@ class FinanceApp(tk.Tk):
     def __init__(self, book: FinanceBook, database: Path):
         super().__init__()
         self.book = book
-        self.title("Личные финансы —-- практическая работа №3")
+        self.title("Личные финансыssssssssssssssssssssssssssssssssss —-- практическая работа №3")
         self.geometry("1180x730")
         self.minsize(1050, 650)
         self.configure(background="#f3f5f8")

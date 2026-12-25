@@ -78,7 +78,7 @@ class Summary:
 
     @property
     def balance_cents(self) -> int:
-        return self.income_cents + self.expense_cents
+        return self.income_cents - self.expense_cents
 
 
 class FinanceBook:
